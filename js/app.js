@@ -75,10 +75,33 @@ function updateDbCount() {
         savedFaces.forEach(face => {
             const badge = document.createElement('span');
             badge.className = 'registered-badge';
-            badge.innerText = face.label;
+            
+            const nameText = document.createElement('span');
+            nameText.innerText = face.label;
+            
+            const deleteBtn = document.createElement('span');
+            deleteBtn.className = 'delete-badge-btn';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.title = `Delete ${face.label}`;
+            
+            deleteBtn.addEventListener('click', () => {
+                if (confirm(`Are you sure you want to delete ${face.label}?`)) {
+                    deleteFace(face.label);
+                }
+            });
+            
+            badge.appendChild(nameText);
+            badge.appendChild(deleteBtn);
             listContainer.appendChild(badge);
         });
     }
+}
+
+function deleteFace(label) {
+    let savedData = getSavedFaces();
+    savedData = savedData.filter(entry => entry.label !== label);
+    saveFaces(savedData);
+    loadFaceDatabase();
 }
 
 function loadFaceDatabase() {
